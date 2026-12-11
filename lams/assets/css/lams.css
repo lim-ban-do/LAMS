@@ -1,0 +1,939 @@
+/* ==========================================================================
+   Simple Library Access Management System (LAMS)
+   Institutional Cool-Slate Stylesheet built on Bootstrap 5.3
+   ========================================================================== */
+
+:root {
+    --lams-canvas: #f5f7fa;
+    --lams-surface: #ffffff;
+    --lams-surface-muted: #f8fafc;
+    --lams-sidebar-bg: #0f172a;
+    --lams-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --lams-sidebar-active: #1e293b;
+    --lams-sidebar-text: #cbd5e1;
+    --lams-sidebar-muted: #94a3b8;
+    --lams-border: #e2e8f0;
+    --lams-border-strong: #cbd5e1;
+    --lams-ink: #0f172a;
+    --lams-ink-secondary: #475569;
+    --lams-ink-muted: #64748b;
+    --lams-accent: #1d4ed8;
+    --lams-accent-hover: #1e40af;
+
+    /* Semantic feedback tones (always paired with explicit label + icon) */
+    --lams-success-text: #15803d;
+    --lams-success-bg: #f0fdf4;
+    --lams-success-border: #86efac;
+
+    --lams-danger-text: #b91c1c;
+    --lams-danger-bg: #fef2f2;
+    --lams-danger-border: #fca5a5;
+
+    --lams-warning-text: #b45309;
+    --lams-warning-bg: #fffbeb;
+    --lams-warning-border: #fcd34d;
+
+    --lams-info-text: #1d4ed8;
+    --lams-info-bg: #eff6ff;
+    --lams-info-border: #bfdbfe;
+
+    --lams-sidebar-width: 256px;
+    --lams-topbar-height: 64px;
+    --lams-radius: 8px;
+    --lams-radius-sm: 6px;
+
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --bs-primary: #1d4ed8;
+    --bs-primary-rgb: 29, 78, 216;
+    --bs-body-bg: #f5f7fa;
+    --bs-body-color: #0f172a;
+    --bs-border-color: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--lams-ink);
+    background-color: var(--lams-canvas);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+    font-family: var(--font-display);
+    color: var(--lams-ink);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.font-mono,
+code {
+    font-family: var(--font-mono);
+}
+
+.font-sans {
+    font-family: var(--font-body);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings */
+:focus-visible {
+    outline: 2px solid var(--lams-accent);
+    outline-offset: 2px;
+}
+
+/* Primary Bootstrap button overrides */
+.btn {
+    font-family: var(--font-display);
+    font-weight: 500;
+    border-radius: var(--lams-radius-sm);
+    white-space: nowrap;
+    transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+                color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary {
+    background-color: var(--lams-accent);
+    border-color: var(--lams-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: var(--lams-accent-hover);
+    border-color: var(--lams-accent-hover);
+}
+
+.btn-outline-secondary {
+    color: var(--lams-ink);
+    border-color: var(--lams-border-strong);
+    background-color: var(--lams-surface);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus-visible {
+    color: var(--lams-ink);
+    background-color: var(--lams-surface-muted);
+    border-color: #94a3b8;
+}
+
+/* ==========================================================================
+   App Workspace Shell
+   ========================================================================== */
+
+.lams-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.lams-sidebar {
+    width: var(--lams-sidebar-width);
+    flex-shrink: 0;
+    background-color: var(--lams-sidebar-bg);
+    color: var(--lams-sidebar-text);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lams-sidebar-brand {
+    height: var(--lams-topbar-height);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lams-brand-mark {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.lams-brand-meta {
+    padding: 14px 20px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lams-brand-library {
+    color: #f1f5f9;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lams-brand-inst {
+    color: var(--lams-sidebar-muted);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.lams-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 12px;
+}
+
+.lams-nav-section {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--lams-sidebar-muted);
+    padding: 12px 10px 6px;
+}
+
+.lams-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    color: var(--lams-sidebar-text);
+    text-decoration: none;
+    font-size: 0.89rem;
+    font-weight: 500;
+    border-radius: var(--lams-radius-sm);
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.lams-nav-link i {
+    font-size: 1rem;
+    color: var(--lams-sidebar-muted);
+    flex-shrink: 0;
+}
+
+.lams-nav-link:hover {
+    background-color: var(--lams-sidebar-hover);
+    color: #ffffff;
+}
+
+.lams-nav-link:hover i {
+    color: #e2e8f0;
+}
+
+.lams-nav-link.is-active {
+    background-color: var(--lams-sidebar-active);
+    color: #ffffff;
+}
+
+.lams-nav-link.is-active i {
+    color: #60a5fa;
+}
+
+.lams-sidebar-footer {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lams-user-name {
+    color: #f8fafc;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.lams-user-role {
+    color: var(--lams-sidebar-muted);
+    font-size: 0.78rem;
+    line-height: 1.3;
+}
+
+.lams-signout-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    border-radius: var(--lams-radius-sm);
+    font-size: 0.83rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.lams-signout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+.lams-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.5);
+    z-index: 1035;
+}
+
+.lams-main {
+    flex: 1;
+    margin-left: var(--lams-sidebar-width);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lams-topbar {
+    height: var(--lams-topbar-height);
+    background-color: var(--lams-surface);
+    border-bottom: 1px solid var(--lams-border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.lams-topbar-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--lams-ink);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lams-content {
+    flex: 1;
+    padding: 24px 28px 40px;
+    max-width: 1440px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Flat Single-Elevation Panels & Hairline KPI Strips
+   ========================================================================== */
+
+.lams-panel {
+    background-color: var(--lams-surface);
+    border: 1px solid var(--lams-border);
+    border-radius: var(--lams-radius);
+    padding: 20px 24px;
+}
+
+.lams-panel-flush {
+    padding: 0;
+    overflow: hidden;
+}
+
+.lams-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.lams-panel-flush .lams-panel-header {
+    padding: 18px 24px 14px;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--lams-border);
+}
+
+.lams-panel-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--lams-ink);
+}
+
+.lams-panel-sub {
+    font-size: 0.84rem;
+    color: var(--lams-ink-muted);
+    margin: 2px 0 0;
+}
+
+/* Structured horizontal KPI band (avoids repetitive shadowed boxes) */
+.lams-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background-color: var(--lams-surface);
+    border: 1px solid var(--lams-border);
+    border-radius: var(--lams-radius);
+    overflow: hidden;
+}
+
+.lams-kpi-cell {
+    padding: 18px 22px;
+    border-right: 1px solid var(--lams-border);
+    border-bottom: 1px solid var(--lams-border);
+}
+
+.lams-kpi-cell:nth-child(4n) {
+    border-right: none;
+}
+
+.lams-kpi-label {
+    font-size: 0.82rem;
+    color: var(--lams-ink-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.lams-kpi-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--lams-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.lams-kpi-note {
+    font-size: 0.8rem;
+    color: var(--lams-ink-muted);
+    margin-top: 6px;
+}
+
+/* Semantic inline status typography (zero pill capsules) */
+.status-text-success {
+    color: var(--lams-success-text);
+    font-weight: 600;
+}
+
+.status-text-danger {
+    color: var(--lams-danger-text);
+    font-weight: 600;
+}
+
+.status-text-warning {
+    color: var(--lams-warning-text);
+    font-weight: 600;
+}
+
+.status-text-info {
+    color: var(--lams-info-text);
+    font-weight: 600;
+}
+
+/* Flash banners — uniform 1px hairline border, no thick left bar */
+.lams-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--lams-radius-sm);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    border: 1px solid var(--lams-border);
+}
+
+.lams-alert-success {
+    background-color: var(--lams-success-bg);
+    border-color: var(--lams-success-border);
+    color: var(--lams-success-text);
+}
+
+.lams-alert-danger {
+    background-color: var(--lams-danger-bg);
+    border-color: var(--lams-danger-border);
+    color: var(--lams-danger-text);
+}
+
+.lams-alert-warning {
+    background-color: var(--lams-warning-bg);
+    border-color: var(--lams-warning-border);
+    color: var(--lams-warning-text);
+}
+
+.lams-alert-info {
+    background-color: var(--lams-info-bg);
+    border-color: var(--lams-info-border);
+    color: var(--lams-info-text);
+}
+
+/* Occupancy progress meter */
+.lams-meter-track {
+    height: 10px;
+    background-color: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.lams-meter-fill {
+    height: 100%;
+    border-radius: 5px;
+    background-color: var(--lams-accent);
+    transition: width 220ms ease, background-color 200ms ease;
+}
+
+.lams-meter-fill.level-warning {
+    background-color: #d97706;
+}
+
+.lams-meter-fill.level-danger {
+    background-color: #dc2626;
+}
+
+/* Interactive segmented filter bar (buttons/links, not static pills) */
+.lams-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background-color: #e9eef5;
+    border-radius: var(--lams-radius-sm);
+    flex-wrap: wrap;
+}
+
+.lams-segmented-item {
+    border: none;
+    background: transparent;
+    color: var(--lams-ink-secondary);
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.lams-segmented-item:hover {
+    color: var(--lams-ink);
+}
+
+.lams-segmented-item.is-active {
+    background-color: var(--lams-surface);
+    color: var(--lams-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* High-density institutional data tables */
+.lams-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.lams-table thead th {
+    background-color: var(--lams-surface-muted);
+    color: var(--lams-ink-secondary);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--lams-border);
+    white-space: nowrap;
+    text-align: left;
+}
+
+.lams-table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: middle;
+    color: var(--lams-ink);
+}
+
+.lams-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.lams-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.lams-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--lams-ink-muted);
+}
+
+.lams-empty-state p {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+}
+
+/* Student avatars */
+.lams-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+    border: 1px solid var(--lams-border);
+}
+
+.lams-avatar-lg {
+    width: 96px;
+    height: 96px;
+    border-radius: 8px;
+    font-size: 1.75rem;
+}
+
+.lams-avatar-xl {
+    width: 112px;
+    height: 112px;
+    border-radius: 8px;
+    font-size: 2rem;
+}
+
+/* ==========================================================================
+   Scanning Terminal
+   ========================================================================== */
+
+.lams-decision-stage {
+    border-radius: var(--lams-radius);
+    border: 1px solid var(--lams-info-border);
+    background-color: var(--lams-info-bg);
+    padding: 24px;
+    min-height: 224px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.lams-decision-stage.state-success {
+    background-color: var(--lams-success-bg);
+    border-color: var(--lams-success-border);
+}
+
+.lams-decision-stage.state-danger {
+    background-color: var(--lams-danger-bg);
+    border-color: var(--lams-danger-border);
+}
+
+.lams-decision-stage.state-warning {
+    background-color: var(--lams-warning-bg);
+    border-color: var(--lams-warning-border);
+}
+
+.lams-decision-stage.state-info {
+    background-color: var(--lams-info-bg);
+    border-color: var(--lams-info-border);
+}
+
+.lams-decision-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.state-success .lams-decision-label { color: var(--lams-success-text); }
+.state-danger .lams-decision-label  { color: var(--lams-danger-text); }
+.state-warning .lams-decision-label { color: var(--lams-warning-text); }
+.state-info .lams-decision-label    { color: var(--lams-info-text); }
+
+.lams-scan-input {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    border-color: var(--lams-border-strong);
+}
+
+.lams-scan-input:focus {
+    border-color: var(--lams-accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+#qr-reader-region {
+    width: 100%;
+    border-radius: var(--lams-radius-sm);
+    overflow: hidden;
+    background-color: #0f172a;
+    min-height: 220px;
+}
+
+#qr-reader-region video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Charts container height guard */
+.lams-chart-box {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Student QR Access Pass Card
+   ========================================================================== */
+
+.lams-pass-card {
+    background-color: var(--lams-surface);
+    border: 1px solid var(--lams-border-strong);
+    border-radius: var(--lams-radius);
+    overflow: hidden;
+    max-width: 390px;
+}
+
+.lams-pass-header {
+    background-color: var(--lams-sidebar-bg);
+    color: #ffffff;
+    padding: 16px 20px;
+}
+
+.lams-pass-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.lams-qr-frame {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background-color: #ffffff;
+    border: 1px solid var(--lams-border);
+    border-radius: var(--lams-radius-sm);
+    margin: 10px 0 12px;
+    min-width: 212px;
+    min-height: 212px;
+}
+
+.lams-qr-frame img,
+.lams-qr-frame canvas {
+    display: block;
+    width: 184px;
+    height: 184px;
+}
+
+/* ==========================================================================
+   Authentication & First-Run Setup Layout
+   ========================================================================== */
+
+.lams-auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(340px, 44%) 1fr;
+    background-color: var(--lams-surface);
+}
+
+.lams-auth-aside {
+    background-color: var(--lams-sidebar-bg);
+    color: #f8fafc;
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.lams-auth-aside h1 {
+    color: #ffffff;
+    font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 14px;
+}
+
+.lams-auth-aside p {
+    color: #cbd5e1;
+    max-width: 44ch;
+}
+
+.lams-auth-hours {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 20px;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+}
+
+.lams-auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background-color: var(--lams-canvas);
+}
+
+.lams-auth-box {
+    width: 100%;
+    max-width: 430px;
+    background-color: var(--lams-surface);
+    border: 1px solid var(--lams-border);
+    border-radius: var(--lams-radius);
+    padding: 32px;
+}
+
+.lams-setup-box {
+    max-width: 680px;
+}
+
+/* Form polish */
+.form-label {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--lams-ink);
+    margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+    font-size: 0.91rem;
+    border-color: var(--lams-border-strong);
+    border-radius: var(--lams-radius-sm);
+    padding: 8px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lams-accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.form-text {
+    font-size: 0.79rem;
+    color: var(--lams-ink-muted);
+}
+
+.border-subtle {
+    border-color: var(--lams-border) !important;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+    .lams-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lams-kpi-cell:nth-child(2n) {
+        border-right: none;
+    }
+    .lams-kpi-cell:nth-child(4n) {
+        border-right: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .lams-sidebar {
+        transform: translateX(-100%);
+    }
+    .lams-sidebar.is-open {
+        transform: translateX(0);
+    }
+    .lams-sidebar-backdrop.is-open {
+        display: block;
+    }
+    .lams-main {
+        margin-left: 0;
+    }
+    .lams-topbar {
+        padding: 0 16px;
+        height: 56px;
+    }
+    .lams-content {
+        padding: 18px 16px 32px;
+    }
+    .lams-auth-page {
+        grid-template-columns: 1fr;
+    }
+    .lams-auth-aside {
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lams-kpi-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .lams-kpi-cell {
+        border-right: none !important;
+        border-bottom: 1px solid var(--lams-border) !important;
+    }
+    .lams-kpi-cell:last-child {
+        border-bottom: none !important;
+    }
+    .lams-panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Print Styles (Student QR Access Pass)
+   ========================================================================== */
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+    .no-print,
+    .lams-sidebar,
+    .lams-sidebar-backdrop,
+    .lams-topbar,
+    .lams-alert {
+        display: none !important;
+    }
+    .lams-main {
+        margin-left: 0 !important;
+    }
+    .lams-content {
+        padding: 0 !important;
+    }
+    .lams-pass-card {
+        border: 1px solid #0f172a !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid;
+    }
+    .lams-pass-header {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

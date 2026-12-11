@@ -1,0 +1,6 @@
+{
+  "name": "Library Access Management System (LAMS)",
+  "description": "University library access management system built in native PHP OOP, PDO, MariaDB/MySQL, HTML5, CSS3, JavaScript, Bootstrap 5, and Chart.js for WampServer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
